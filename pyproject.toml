@@ -1,0 +1,11 @@
+[project]
+name = "notes-crud-api"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi[standard]>=0.170.2",
+    "pydantic-settings>=2.16.4",
+    "sqlmodel>=0.0.56",
+]
