@@ -1,5 +1,9 @@
 # Notes CRUD API
 
+## Explanation video
+
+https://github.com/user-attachments/assets/32e6e6a9-7311-45de-9de6-d330cad7d972
+
 ## What can we do?
 
 
