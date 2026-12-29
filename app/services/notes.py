@@ -15,6 +15,12 @@ def _save(session: Session, note: Note) -> Note:
 
     return note 
 
+def get_note(session: Session, note_id: int) -> Note | None:
+    return session.get(Note, note_id)
+
+def get_notes(session: Session) -> list[Note] | None:
+    return session.exec(select(Note)).all()
+
 def createNote(session: Session: data: CreateNote) -> Note:
     return _save(session, Note.model_validate(data))
 
