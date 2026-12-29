@@ -6,11 +6,12 @@ from app.models.notes import Note, CreateNote, UpdateNote
 def _save(session: Session, note: Note) -> Note:
     try:
         session.add(note)
-    Except Exception as error:
+    except Exception as error:
         session.rollback()
 
         raise HTTPException(status_code=400, detail="note did not saved") from error
     
+    session.commit()
     session.refresh(note)
 
     return note 
@@ -21,14 +22,14 @@ def get_note(session: Session, note_id: int) -> Note | None:
 def get_notes(session: Session) -> list[Note] | None:
     return session.exec(select(Note)).all()
 
-def createNote(session: Session: data: CreateNote) -> Note:
+def create_note(session: Session, data: CreateNote) -> Note:
     return _save(session, Note.model_validate(data))
 
-def updateNote(session: Session, note: Note, data: UpdateNote) -> Note:
+def update_note(session: Session, note: Note, data: UpdateNote) -> Note:
     note.sqlmodel_update(data.model_dump(exclude_none = True))
 
     return _save(session, note)
 
-def deleteNote(session: Session, note: Note) -> None:
+def delete_note(session: Session, note: Note) -> None:
     session.delete(note)
     session.commit()
